@@ -1,0 +1,9 @@
+# إعدادات GitHub Pages
+include:
+  - .nojekyll
+  - css
+  - js
+  - images
+
+# تفعيل الروابط النظيفة
+permalink: pretty

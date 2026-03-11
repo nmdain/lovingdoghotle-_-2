@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initCurrentYear();
     initURLParams();
     initAccessibility();
+    handleContactParams(); // دالة جديدة للتعامل مع معاملات URL
 });
 
 /**
@@ -75,7 +76,6 @@ function initMobileMenu() {
  */
 function initFormValidation() {
     const contactForm = document.getElementById('contact-form');
-    const bookingForm = document.getElementById('booking-form');
     
     if (contactForm) {
         contactForm.addEventListener('submit', handleFormSubmit);
@@ -87,15 +87,10 @@ function initFormValidation() {
             input.addEventListener('input', () => clearError(input));
         });
     }
-    
-    if (bookingForm) {
-        bookingForm.addEventListener('submit', handleBookingSubmit);
-    }
 }
 
 function validateField(field) {
     const value = field.value.trim();
-    const fieldName = field.name;
     let errorMessage = '';
     
     // Clear previous error
@@ -197,33 +192,6 @@ function handleFormSubmit(e) {
     }, 1500);
 }
 
-function handleBookingSubmit(e) {
-    e.preventDefault();
-    
-    const form = e.target;
-    const requiredFields = form.querySelectorAll('[required]');
-    
-    // Simple validation
-    let isValid = true;
-    requiredFields.forEach(field => {
-        if (!field.value.trim()) {
-            isValid = false;
-            field.classList.add('error');
-        } else {
-            field.classList.remove('error');
-        }
-    });
-    
-    if (!isValid) {
-        alert('يرجى ملء جميع الحقول المطلوبة');
-        return;
-    }
-    
-    // Show confirmation
-    alert('تم استلام طلب الحجز بنجاح! سنتواصل معك قريباً لتأكيد الموعد.');
-    form.reset();
-}
-
 /**
  * Smooth Scroll for Anchor Links
  */
@@ -282,6 +250,9 @@ function initStatsCounter() {
     statNumbers.forEach(stat => observer.observe(stat));
 }
 
+/**
+ * Animate counter with easing
+ */
 function animateCounter(element, target) {
     const duration = 2000;
     const start = 0;
@@ -295,12 +266,12 @@ function animateCounter(element, target) {
         const easeOutQuart = 1 - Math.pow(1 - progress, 4);
         const current = Math.floor(easeOutQuart * (target - start) + start);
         
-        element.textContent = current.toLocaleString('ar-SA');
+        element.textContent = current.toLocaleString('en-US');
         
         if (progress < 1) {
             requestAnimationFrame(updateCounter);
         } else {
-            element.textContent = target.toLocaleString('ar-SA');
+            element.textContent = target.toLocaleString('en-US');
         }
     }
     
@@ -328,9 +299,16 @@ function initURLParams() {
     // Pre-select package
     const packageParam = urlParams.get('package');
     if (packageParam) {
-        const packageSelect = document.getElementById('package');
-        if (packageSelect) {
-            packageSelect.value = packageParam;
+        const serviceSelect = document.getElementById('service');
+        if (serviceSelect) {
+            // Map package to service
+            const serviceMap = {
+                'day': 'boarding',
+                'classic': 'boarding',
+                'premium': 'boarding',
+                'custom': 'other'
+            };
+            serviceSelect.value = serviceMap[packageParam] || 'boarding';
         }
     }
     
@@ -338,10 +316,52 @@ function initURLParams() {
     const serviceParam = urlParams.get('service');
     if (serviceParam) {
         const serviceSelect = document.getElementById('service');
-        const bookingServiceSelect = document.getElementById('booking-service');
-        
         if (serviceSelect) serviceSelect.value = serviceParam;
-        if (bookingServiceSelect) bookingServiceSelect.value = serviceParam;
+    }
+}
+
+/**
+ * Handle contact section parameters
+ */
+function handleContactParams() {
+    const hash = window.location.hash;
+    const params = new URLSearchParams(window.location.search);
+    
+    // Check if we have #contact in URL
+    if (hash && hash.includes('contact')) {
+        const contactSection = document.getElementById('contact');
+        if (contactSection) {
+            // Scroll to contact section after page load
+            setTimeout(() => {
+                const headerHeight = document.querySelector('.header').offsetHeight;
+                const targetPosition = contactSection.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+                
+                // Highlight the selected service if package parameter exists
+                if (params.has('package')) {
+                    const packageParam = params.get('package');
+                    const serviceSelect = document.getElementById('service');
+                    if (serviceSelect) {
+                        // Map package to service
+                        const serviceMap = {
+                            'day': 'boarding',
+                            'classic': 'boarding',
+                            'premium': 'boarding',
+                            'custom': 'other'
+                        };
+                        serviceSelect.value = serviceMap[packageParam] || 'boarding';
+                        
+                        // Add visual highlight
+                        serviceSelect.style.borderColor = 'var(--primary-color)';
+                        serviceSelect.style.boxShadow = '0 0 0 3px rgba(46, 125, 50, 0.1)';
+                    }
+                }
+            }, 500);
+        }
     }
 }
 
@@ -382,88 +402,16 @@ function initAccessibility() {
 }
 
 /**
- * Lazy Loading Images (if needed)
+ * Format currency as USD
  */
-function initLazyLoading() {
-    if ('IntersectionObserver' in window) {
-        const lazyImages = document.querySelectorAll('img[data-src]');
-        
-        const imageObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const img = entry.target;
-                    img.src = img.dataset.src;
-                    img.removeAttribute('data-src');
-                    imageObserver.unobserve(img);
-                }
-            });
-        });
-        
-        lazyImages.forEach(img => imageObserver.observe(img));
-    }
+function formatCurrency(amount) {
+    return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+    }).format(amount);
 }
-
-/**
- * Back to Top Button
- */
-function initBackToTop() {
-    const backToTopBtn = document.createElement('button');
-    backToTopBtn.className = 'back-to-top';
-    backToTopBtn.innerHTML = '↑';
-    backToTopBtn.setAttribute('aria-label', 'العودة إلى الأعلى');
-    backToTopBtn.hidden = true;
-    document.body.appendChild(backToTopBtn);
-    
-    // Show/hide button based on scroll position
-    window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 500) {
-            backToTopBtn.hidden = false;
-        } else {
-            backToTopBtn.hidden = true;
-        }
-    });
-    
-    // Scroll to top on click
-    backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
-}
-
-// Initialize back to top button if needed
-if (document.body.scrollHeight > window.innerHeight * 2) {
-    initBackToTop();
-}
-
-/**
- * Cookie Consent (Optional)
- */
-function initCookieConsent() {
-    const cookieConsent = localStorage.getItem('cookieConsent');
-    
-    if (!cookieConsent) {
-        const banner = document.createElement('div');
-        banner.className = 'cookie-banner';
-        banner.innerHTML = `
-            <p>نستخدم ملفات تعريف الارتباط لتحسين تجربتك. باستخدامك للموقع، فإنك توافق على استخدامنا لملفات تعريف الارتباط.</p>
-            <button class="btn btn-primary" onclick="acceptCookies()">موافق</button>
-        `;
-        document.body.appendChild(banner);
-    }
-}
-
-function acceptCookies() {
-    localStorage.setItem('cookieConsent', 'true');
-    const banner = document.querySelector('.cookie-banner');
-    if (banner) {
-        banner.remove();
-    }
-}
-
-// Make acceptCookies available globally
-window.acceptCookies = acceptCookies;
 
 /**
  * Utility Functions
@@ -494,20 +442,6 @@ function throttle(func, limit) {
     };
 }
 
-// Format number with Arabic numerals
-function formatNumber(num) {
-    return num.toLocaleString('ar-SA');
-}
-
-// Format date for Arabic locale
-function formatDate(date) {
-    return new Date(date).toLocaleDateString('ar-SA', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-    });
-}
-
 // Console greeting
-console.log('%cبوابة الحيوان الأليف', 'font-size: 24px; font-weight: bold; color: #2E7D32;');
+console.log('%cLoving Homes', 'font-size: 24px; font-weight: bold; color: #2E7D32;');
 console.log('%cمرحباً بك في موقعنا!', 'font-size: 14px; color: #616161;');

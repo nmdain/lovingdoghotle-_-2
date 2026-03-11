@@ -19,7 +19,7 @@
         <div class="container">
             <nav class="navbar" role="navigation" aria-label="القائمة الرئيسية">
                 <div class="logo">
-                    <a href="index.html" aria-label="الصفحة الرئيسية">
+                    <a href="index" aria-label="الصفحة الرئيسية">
                         <span class="logo-icon">🐾</span>
                         <span class="logo-text">Loving Homes</span>
                     </a>
@@ -28,9 +28,9 @@
                     <span class="hamburger"></span>
                 </button>
                 <ul class="nav-menu" id="nav-menu" role="menubar">
-                    <li role="none"><a href="index.html" class="active" role="menuitem" aria-current="page">الرئيسية</a></li>
-                    <li role="none"><a href="packages.html" role="menuitem">الحزم</a></li>
-                    <li role="none"><a href="about.html" role="menuitem">من نحن والخدمات والاتصال</a></li>
+                    <li role="none"><a href="index" class="active" role="menuitem" aria-current="page">الرئيسية</a></li>
+                    <li role="none"><a href="packages" role="menuitem">الحزم</a></li>
+                    <li role="none"><a href="about" role="menuitem">من نحن والخدمات والاتصال</a></li>
                 </ul>
             </nav>
         </div>
@@ -47,8 +47,8 @@
                     <p class="hero-subtitle">فندق فاخر للكلاب في قلب هونج كونج</p>
                     <p class="hero-description">نقدم تجربة فريدة من نوعها تجمع بين الراحة والرفاهية لأصدقائكم الأوفياء</p>
                     <div class="hero-buttons">
-                        <a href="packages.html" class="btn btn-primary">استكشف الحزم</a>
-                        <a href="contact.html" class="btn btn-secondary">احجز الآن</a>
+                        <a href="packages" class="btn btn-primary">استكشف الحزم</a>
+                        <a href="about#contact" class="btn btn-secondary">احجز الآن</a>
                     </div>
                 </div>
             </div>
@@ -90,37 +90,37 @@
                 <div class="services-grid">
                     <article class="service-card">
                         <div class="service-image">
-                            <img src="images/grooming.jpg" alt="كلب في صالون الحلاقة" loading="lazy">
+                            <img src="images/grooming.png" alt="كلب في صالون الحلاقة" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'service-placeholder\' aria-hidden=\'true\'>✂️</div>';">
                         </div>
                         <div class="service-content">
                             <h3>صالة الحلاقة</h3>
                             <p>جلسات حلاقة وتنظيف احترافية لإظهار جمال حيواناتكم الأليفة</p>
-                            <a href="services.html#grooming" class="link-arrow">المزيد <span aria-hidden="true">←</span></a>
+                            <a href="about#grooming" class="link-arrow">المزيد <span aria-hidden="true">←</span></a>
                         </div>
                     </article>
                     <article class="service-card">
                         <div class="service-image">
-                            <img src="images/boarding.jpg" alt="غرفة إقامة فاخرة للحيوانات" loading="lazy">
+                            <img src="images/boarding.png" alt="غرفة إقامة فاخرة للحيوانات" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'service-placeholder\' aria-hidden=\'true\'>🏠</div>';">
                         </div>
                         <div class="service-content">
                             <h3>الإقامة الفاخرة</h3>
                             <p>غرف مريحة مع تدفئة وتبريد تحت الأرضية وتلفزيون للترفيه</p>
-                            <a href="services.html#boarding" class="link-arrow">المزيد <span aria-hidden="true">←</span></a>
+                            <a href="about#boarding" class="link-arrow">المزيد <span aria-hidden="true">←</span></a>
                         </div>
                     </article>
                     <article class="service-card">
                         <div class="service-image">
-                            <img src="images/walking.jpg" alt="كلب يمشي في الغابة" loading="lazy">
+                            <img src="images/walking.png" alt="كلب يمشي في الغابة" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'service-placeholder\' aria-hidden=\'true\'>🌲</div>';">
                         </div>
                         <div class="service-content">
                             <h3>التنزه في الغابات</h3>
                             <p>جولات يومية في مساحات خضراء وغابات آمنة للتنزه والاستكشاف</p>
-                            <a href="services.html#walking" class="link-arrow">المزيد <span aria-hidden="true">←</span></a>
+                            <a href="about#walking" class="link-arrow">المزيد <span aria-hidden="true">←</span></a>
                         </div>
                     </article>
                 </div>
                 <div class="text-center">
-                    <a href="services.html" class="btn btn-outline">عرض جميع الخدمات</a>
+                    <a href="about" class="btn btn-outline">عرض جميع الخدمات</a>
                 </div>
             </div>
         </section>
@@ -133,7 +133,7 @@
                     <article class="package-card">
                         <div class="package-header">
                             <h3>حزمة اليوم</h3>
-                            <p class="package-price">ابتداءً من 150 ر.س</p>
+                            <p class="package-price">ابتداءً من $50</p>
                         </div>
                         <ul class="package-features">
                             <li>المشي مرتين يوميًا</li>
@@ -141,7 +141,7 @@
                             <li>مسار الرشاقة</li>
                             <li>حفر حفرة في الرمل</li>
                         </ul>
-                        <a href="contact.html?package=day" class="btn btn-outline">احجز الآن</a>
+                        <a href="about#contact?package=day" class="btn btn-outline">احجز الآن</a>
                     </article>
                     <article class="package-card featured">
                         <div class="package-badge">الأكثر شيوعاً</div>
@@ -156,7 +156,7 @@
                             <li>حفر حفرة في الرمل</li>
                             <li>3 أنشطة يومية</li>
                         </ul>
-                        <a href="contact.html?package=classic" class="btn btn-primary">احجز الآن</a>
+                        <a href="about#contact?package=classic" class="btn btn-primary">احجز الآن</a>
                     </article>
                     <article class="package-card">
                         <div class="package-header">
@@ -172,10 +172,10 @@
                             <li>تحديثات وصور يومية</li>
                             <li>مكافآت خاصة</li>
                         </ul>
-                        <a href="contact.html?package=premium" class="btn btn-outline">احجز الآن</a>
+                        <a href="about#contact?package=premium" class="btn btn-outline">احجز الآن</a>
                     </article>
                 </div>
-                <p class="packages-note">* متوفرة حزم مخصصة للإقامات الطويلة أو للكلاب ذات المتطلبات الإضافية. <a href="contact.html">اتصل بنا</a> للمزيد من التفاصيل.</p>
+                <p class="packages-note">* متوفرة حزم مخصصة للإقامات الطويلة أو للكلاب ذات المتطلبات الإضافية. <a href="about#contact">اتصل بنا</a> للمزيد من التفاصيل.</p>
             </div>
         </section>
 
@@ -197,7 +197,7 @@
                         </footer>
                     </blockquote>
                     <blockquote class="testimonial">
-                        <p>"الحزمة المميزة تستحق كل ريال. أحصل على صور يومية لكلبي وهو يستمتع بالأنشطة المختلفة."</p>
+                        <p>"الحزمة المميزة تستحق كل دولار. أحصل على صور يومية لكلبي وهو يستمتع بالأنشطة المختلفة."</p>
                         <footer>
                             <cite>— خالد العلي</cite>
                         </footer>
@@ -212,7 +212,7 @@
                 <div class="cta-content">
                     <h2 id="cta-title">هل أنت مستعد لمنح حيوانك الأليف تجربة فريدة؟</h2>
                     <p>تواصل معنا اليوم للحصول على استشارة مجانية واختيار الحزمة المناسبة</p>
-                    <a href="contact.html" class="btn btn-primary btn-large">احجز استشارتك الآن</a>
+                    <a href="about#contact" class="btn btn-primary btn-large">احجز استشارتك الآن</a>
                 </div>
             </div>
         </section>
@@ -234,18 +234,18 @@
                 <div class="footer-section">
                     <h4>روابط سريعة</h4>
                     <ul>
-                        <li><a href="index.html">الرئيسية</a></li>
-                        <li><a href="packages.html">الحزم</a></li>
-                        <li><a href="about.html">من نحن والخدمات والاتصال</a></li>
+                        <li><a href="index">الرئيسية</a></li>
+                        <li><a href="packages">الحزم</a></li>
+                        <li><a href="about">من نحن والخدمات والاتصال</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
                     <h4>خدماتنا</h4>
                     <ul>
-                        <li><a href="about.html#grooming">صالة الحلاقة</a></li>
-                        <li><a href="about.html#boarding">الإقامة الفاخرة</a></li>
-                        <li><a href="about.html#walking">التنزه والأنشطة</a></li>
-                        <li><a href="about.html#veterinary">الرعاية البيطرية</a></li>
+                        <li><a href="about#grooming">صالة الحلاقة</a></li>
+                        <li><a href="about#boarding">الإقامة الفاخرة</a></li>
+                        <li><a href="about#walking">التنزه والأنشطة</a></li>
+                        <li><a href="about#veterinary">الرعاية البيطرية</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
@@ -264,7 +264,5 @@
     </footer>
 
     <script src="js/script.js"></script>
-</body>
-</html>></script>
 </body>
 </html>
